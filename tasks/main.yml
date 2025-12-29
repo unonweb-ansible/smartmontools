@@ -1,0 +1,24 @@
+---
+- name: smartmontools role
+  tags:
+    - smartmontools
+  block:
+
+  # apt
+  - name: Apt smartmontools -> {{ smartmontools_apt_state }}
+    become: true
+    ansible.builtin.apt:
+      name: smartmontools
+      state: "{{ smartmontools_apt_state }}"
+
+  # smartmontools_smartd_config
+  - when: smartmontools_smartd_config != None
+    name: Copy {{ smartmontools_smartd_config }} to /etc/smartd.conf
+    become: true
+    notify: Reload smartmontools.service
+    ansible.builtin.template:
+      src: "{{ smartmontools_smartd_config }}"
+      dest: /etc/smartd.conf
+      owner: root
+      group: root
+      mode: u=rw,g=r,o=r

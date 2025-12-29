@@ -1,0 +1,24 @@
+DEVICESCAN -a \
+-o on \
+-S on \
+-s (S/../.././02|L/../../6/03) \
+-m {{ smartmontools_smartd_config_mail }} \
+
+# -a
+# Monitors all SMART properties (health, errors, etc.)
+
+# -o [on|off]
+# [ATA only]
+# Enables or disables SMART Automatic Offline Testing when smartd starts up and has no further effect
+
+# -S [on|off]
+# Enables or disables Attribute Autosave when smartd starts up and has no further effect. Also affects SCSI devices.
+
+# -s L/../../6/03 # long test every Saturday (day 6) at 3:00 AM
+# -s S/../.././02 # short Self-Test between 2–3 am every morning
+
+# -m your-admin@email.com 
+# Sends an email to this address if a problem is found
+
+# -M test 
+# send a "Test Message" to your email

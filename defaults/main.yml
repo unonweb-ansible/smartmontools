@@ -1,0 +1,4 @@
+---
+smartmontools_apt_state: present
+smartmontools_smartd_config: # -> /etc/smartd.conf
+smartmontools_smartd_config_mail:
